@@ -140,6 +140,7 @@ Use the assurance report contract. Report efficacy by journey class, positive/ne
 - [ ] Assessor independent of the builder and of the investigations assessed.
 - [ ] Every invalidated scope reinvestigated and accepted.
 - [ ] Carried evidence recorded with its original target and reason.
+- [ ] No blocked or materially unknown core behavior in the invalidated scope.
 - [ ] No unresolved Critical or High findings in the invalidated scope.
 - [ ] Unverified scope and known open findings elsewhere reported.
 
@@ -150,7 +151,7 @@ Passing yields limited assurance for the change. It is not a system-wide claim.
 | Verdict | Criterion |
 | --- | --- |
 | High assurance within stated scope | The default gate passes. |
-| Limited assurance | The change gate passes; or the default gate fails only because of disclosed exclusions, unverified scope, or gaps, with no unresolved Critical or High finding and no blocked core journey. |
+| Limited assurance | The change gate passes; or the default gate fails only because of disclosed exclusions, unverified scope, or gaps, and all of these hold: the calibration and independence items pass, accepted current evidence supports at least one core journey's intended outcome, no Critical or High finding is unresolved, and no core journey is blocked. |
 | Insufficient assurance | Anything else. |
 
 A finding is unresolved unless its status is `independently_verified`, `rejected`, or `duplicate`. A duplicate is governed by its surviving finding. Deferred and risk-accepted findings remain unresolved.

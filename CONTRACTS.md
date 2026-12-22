@@ -184,8 +184,8 @@ family_coverage:
   permissions:
     state: not_exercised
     reason: Excluded personas are assigned separately, as in J-002.
-positive: violated            # supported | violated | inconclusive
-negative: violated
+positive: violated            # supported | violated | inconclusive | n/a
+negative: violated            # supported | violated | inconclusive
 efficacy: blocked             # works | impaired | blocked | unknown | n/a
 findings: [TEL-017, TEL-018]
 gaps: [Permissions not exercised here; assigned to J-002.]
@@ -198,7 +198,7 @@ reviewed_by: null             # assessor; set on accepted or rejected
 - For transient behavior, retain the relevant intermediate frames or a time-indexed recording and inspect its relevant frames.
 - The investigator—not an artifact generator—MUST actually view every frame and inspect the whole visible state. Record expected and unexpected observations per frame, and material changes per transition. No blank analysis or bare pass label.
 - Separate scenario verdicts from the assessment of overall scope; one passing scenario proves only that observed case.
-- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued. Journey investigations by an excluded persona also set efficacy to n/a and do not count toward the journey's efficacy.
+- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued. Journey investigations by an excluded persona also set efficacy to n/a and do not count toward the journey's efficacy. Set positive to n/a whenever efficacy is n/a.
 
 ### Finding
 
