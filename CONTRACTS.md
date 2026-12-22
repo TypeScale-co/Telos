@@ -8,11 +8,12 @@
   intent.yaml
   journeys.yaml
   ux.yaml
+  findings/<finding-id>.yaml    # persists across runs
+  calibrations/<calibration-id>.yaml
   runs/<run-id>/
     scope.yaml
     investigations/<investigation-id>.yaml
     evidence/<investigation-id>/<frame-id>.png
-    findings/<finding-id>.yaml
     assurance.md
 ```
 
@@ -37,7 +38,11 @@ id: INT-001
 level: must                  # must | should | must_not | may
 statement: Case changes must preserve authorized tenant boundaries.
 scope: global                # global | journey IDs | UX area IDs
+status: accepted             # proposed | accepted | retired
+approved_by: product-steward # empty until accepted
 ```
+
+Only accepted intent is normative. Never set `accepted` without an actual approval.
 
 Store shared product intent once. Journey-specific intent may be inline with stable IDs. General UX expectations are derived from the baseline in telos-verify; identify these as derived, not approved requirements.
 
@@ -65,7 +70,12 @@ intent:
     statement: Confirmation identifies the new assignee.
 ux_refs: [case-detail, case-assignment, my-cases, case-history]
 related_journeys: [CASE-001]
+status: accepted             # proposed | accepted | retired
+approved_by: product-steward # empty until accepted
+realization: implemented     # implemented | unimplemented
 ```
+
+Inline intent inherits the journey's status and approver unless it states its own.
 
 Omit unrelated prerequisites; do not encode click sequences or permutations. Retain stable IDs across UX implementation changes.
 
@@ -103,7 +113,9 @@ surface_assignments:
     persona: unrelated-case-worker
     investigator: qa-2
 excluded_scope: []           # item + explicit reason + consequence
-acceptance_policy: default   # or explicit stricter policy
+acceptance_policy: default   # default | change | explicit stricter policy
+calibration_refs: [CAL-001]  # one per investigator configuration
+carried_evidence: []         # investigation + original target + why it still applies
 ```
 
 Account for excluded/unassigned scope. Actual persona identities/credentials remain separate.
@@ -133,12 +145,12 @@ scenarios:
         expected_observation: Case details visible.
         transition_analysis: Case detail rendered after navigation.
         finding_refs: []
-      - action: Select new assignee and submit.
+      - action: Select new assignee, submit, and refresh.
         before: F003
         resulting_frames: [F004, F005]
         expected_observation: Actual new assignment.
-        transition_analysis: Success shown; assignment remains unchanged.
-        finding_refs: [TEL-017]
+        transition_analysis: Success shown; assignment remains unchanged after refresh.
+        finding_refs: [TEL-017, TEL-018]
     outcome: Intended reassignment not achieved.
     verdict: violated         # supported | violated | inconclusive
     evidence_refs: [F001, F002, F003, F004, F005]
@@ -147,7 +159,7 @@ frames:
   - id: F001
     file: evidence/J-001/F001.png
     captured_at: timestamp
-    whole_state_analysis: Case list, nav, actions and visible data consistent.
+    whole_state_analysis: Case list, nav, actions, and visible data consistent.
     expected_observations: [Existing case appears assigned.]
     unexpected_observations: [] # describe unexpected issues + finding refs
   # one record with these fields per screenshot/frame
@@ -165,11 +177,12 @@ family_coverage:
     state: not_exercised
     reason: Excluded persona assignment pending.
 positive: violated            # supported | violated | inconclusive
-negative: inconclusive
+negative: violated
 efficacy: blocked             # works | impaired | blocked | unknown | n/a
-findings: [TEL-017]
+findings: [TEL-017, TEL-018]
 gaps: [Excluded persona not yet exercised.]
-state: incomplete             # incomplete | submitted | accepted
+state: incomplete             # incomplete | submitted | accepted | rejected
+reviewed_by: null             # assessor; set on accepted or rejected
 ```
 
 - A real record includes all applicable scenario families, frame files, actions, observations, and gap reasons.
@@ -183,26 +196,56 @@ state: incomplete             # incomplete | submitted | accepted
 
 ```yaml
 id: TEL-017
-run: RUN-001
+found_in: RUN-001
+found_target: build-identifier
 title: Success notification without reassignment
-kind: positive_nonconformity
+kind: negative_nonconformity
 journeys: [CASE-002]
 ux_areas: [case-assignment, my-cases]
 personas: [case-manager, case-worker]
 expectation: CASE-002.2
 expectation_source: explicit # explicit | shared-derived | doctrine
 observed: Success reported, but old assignee remains after refresh.
-reproduction: J-001/SC-01
-evidence_refs: [J-001/F004, J-001/F005]
-impediment: I3
+reproduction: RUN-001/J-001/SC-01
+evidence_refs: [RUN-001/J-001/F004, RUN-001/J-001/F005]
+related_findings: [TEL-018]  # duplicates name the surviving finding here
+impediment: I2
 severity: high
 loe: unknown
 confidence: observed         # observed | suspected | inconclusive
 status: open                 # open | fixing | awaiting_reverification |
-                             # independently_verified | deferred
+                             # independently_verified | deferred |
+                             # risk_accepted | rejected | duplicate
+status_rationale: null       # required for deferred, risk_accepted, and rejected
+risk_accepted_by: null
+fix_target: null             # build containing the correction
+reverified_in: null          # run ID
+reverified_by: null          # independent investigator
+regression_ref: null         # automated test or retained scenario
 ```
 
+The kind follows the violated expectation: an unmet outcome, `must`, or `should` is positive; a breached `must_not` is negative. When one failure violates both, record linked findings. Here, TEL-017 is the false success message, and TEL-018 is the reassignment that never happened (`positive_nonconformity`, I3, expectation: CASE-002 outcome).
+
 Finding kinds: positive_nonconformity, negative_nonconformity, construction_gap, definition_gap, verification_gap. Use empty journey IDs for unmapped or unrelated surface findings. Record hypothesis separately from observation; do not claim a suspected defect as established.
+
+### Calibration
+
+A pre-flight check of the investigator, not of the product. Run it once per configuration before its first assurance run, and again when the model, prompt, or tools change.
+
+```yaml
+id: CAL-001
+configuration: model, prompt, and tools
+target: seeded-build-identifier
+seeded:
+  - id: SEED-01
+    defect: Reassignment reports success, but the original assignee remains.
+    severity: high
+    detected: true
+false_reports: []
+result: pass                 # pass | fail
+```
+
+Seed representative defects into a disposable build, including at least one that appears only after a refresh or in another persona's view. Do not tell investigators which defects are seeded or that the build is seeded. Pass requires detecting every seeded Critical and High defect. Keep seeded defects out of the product findings.
 
 ## Classifiers
 
@@ -226,13 +269,13 @@ LOE: XS (localized), S (small), M (coordinated), L (significant), unknown. Estim
 
 Required sections:
 
-1. Target, definition revision, environment, scope and policy.
+1. Target, definition revision, environment, scope, and policy.
 2. Journey coverage: totals and accepted/unverified assignments by class/persona.
 3. Efficacy distribution: works/impaired/blocked/unknown by class.
 4. Positive and negative conformance: supported/violated/inconclusive; distinguish full assigned scope from partial results.
 5. Independent surface coverage: investigated areas/personas, findings, gaps.
 6. Open findings grouped by severity, impediment, affected journey, and LOE.
 7. Prioritized remediation queue and independently reverified resolutions.
-8. Evidence quality, stale claims, residual risks, decision and rationale.
+8. Evidence quality, calibration results, carried and stale evidence, residual risks, decision, and rationale.
 
 Never turn absence of evidence into favorable coverage. Count a journey once in the class rollup; incorporate materially affected personas and disputed or unverified conditions. Never average away a Critical finding or blocked core journey.

@@ -45,7 +45,7 @@ Do not create a screen for every implementation variable. Do create appropriate 
 7. Enable representative account/data setup, safe test conditions, and reproducible access to consequential states.
 8. Exercise the real UX as the builder to confirm readiness. Capture and visually analyze actual flow states; confirm consequential effects through affected views/personas when applicable.
 9. Update the map and affected references. Report intent changes as proposed changes, not implicit fixes.
-10. Hand off target build, affected scope, evidence and known gaps to independent verification.
+10. Hand off target build, affected scope, evidence, and known gaps to independent verification.
 
 ## Do not
 

@@ -14,7 +14,7 @@ description: Independently investigate a Telos system by exercising real user jo
 | Assignment: journey or UX area + persona | Investigation record |
 | Accepted intent and related scope | Ordered real interaction trace |
 | Running target, approved test environment, representative persona and data | Screenshot sequence with actual visual analysis |
-| Prior findings when reverifying | Findings, outcomes, coverage and gaps |
+| Prior findings when reverifying | Findings, outcomes, coverage, and gaps |
 
 No real UX, appropriate persona, or visually inspectable screenshots → mark incomplete. Do not fall back to static analysis as verification.
 
@@ -51,6 +51,7 @@ record positive/negative judgments, findings, and gaps
 - MUST inspect surrounding navigation, content, controls, feedback, overlays, and unexpected changes, not just the control or assertion under test.
 - MUST record unexpected defects even if the intended objective succeeds.
 - MAY use DOM/accessibility data to locate controls, and static inspection or automated tests for investigation support. Never substitute them for visual flow investigation.
+- MUST verify data integrity and concurrency through the screens: refresh, revisit, use other personas, and use multiple sessions.
 - Reuse a preceding screenshot as the before state only when it is still current. Do not speculate about unseen frames.
 - Use authorized tests and redact sensitive evidence. Do not perform destructive challenges against live user data.
 
@@ -64,7 +65,7 @@ record positive/negative judgments, findings, and gaps
 4. Exercise representative baseline/happy path using the execution primitive.
 5. Extend outward into materially distinct alternatives and adverse scenarios. Choose based on behavior and risk, not permutations.
 6. Challenge authorization and prohibited outcomes using intended and excluded personas as assigned.
-7. Verify actual resultant state, persistence, cross-persona effects and other observable consequences when relevant.
+7. Verify actual resultant state, persistence, cross-persona effects, and other observable consequences when relevant.
 8. Emit investigation record and findings; account for every applicable scenario family.
 
 ## Scenario selection
@@ -102,7 +103,7 @@ Mode S is mandatory in addition to Mode J. Legitimate affordance ≠ every possi
 When explicit intent is silent, investigate reasonable expectations:
 
 - Controls perform their indicated functions without unrelated effects.
-- Navigation, feedback and loading states are coherent and truthful.
+- Navigation, feedback, and loading states are coherent and truthful.
 - Authorized actors can pursue legitimate objectives; excluded actors cannot.
 - Data, ownership, and relationships remain consistent and persistent where intended.
 - Invalid, repeated, interrupted, or irregular actions do not cause unacceptable effects.
@@ -127,6 +128,6 @@ Distinguish derived expectations from explicit product intent. Record disputed i
 - [ ] Actual outcomes corroborated when consequential.
 - [ ] Scenario families accounted for; missing/blocked coverage disclosed.
 - [ ] Findings traceable to real flows, frames, and applicable expectations.
-- [ ] Investigator independent of builder for remediation certification.
+- [ ] Investigator independent, as defined in the invariants.
 
 Any unsatisfied mandatory criterion → incomplete. Submit partial evidence and gaps; do not declare conformance for uninvestigated behavior.

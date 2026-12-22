@@ -2,6 +2,10 @@
 
 Load for all Telos tasks. MUST = mandatory. SHOULD = default unless justified. Do not waive a MUST by silently narrowing scope.
 
+## Limits
+
+Telos assures the correctness of the observable system. It makes no security assurances and does not intend to. Permissions are in scope only as personas experience them on the screens; resistance to attack or circumvention is out of scope. MUST NOT report a permission result as a security claim.
+
 ## Axioms
 
 | ID | Axiom |
@@ -17,6 +21,7 @@ Load for all Telos tasks. MUST = mandatory. SHOULD = default unless justified. D
 
 | Term | Definition |
 | --- | --- |
+| UX | The screens of the running application, as a persona sees and uses them. APIs, CLIs, storage, and other internals are implementation. |
 | Persona | Consumer defined by responsibilities, objectives, and authorized capabilities. |
 | Journey | Persona pursuing a meaningful objective with an intended observable outcome. Not a sequence of clicks. |
 | Path | One actual sequence of interactions that realizes or attempts a journey. |
@@ -24,6 +29,7 @@ Load for all Telos tasks. MUST = mandatory. SHOULD = default unless justified. D
 | Efficacy | Degree to which an objective is achievable. |
 | Conformance | Whether observed behavior matches applicable intent. |
 | Finding | Evidence-backed nonconformity or identified definition/construction/verification gap. |
+| Independent | A separate fresh-context agent or a person who did not build the target and has not seen other investigators' findings before submitting. A reverifier receives only the finding under reverification and its reproduction. |
 
 ## Construction invariants
 
@@ -42,11 +48,12 @@ Load for all Telos tasks. MUST = mandatory. SHOULD = default unless justified. D
 - **V4 — No static substitute:** MUST NOT substitute DOM/text parsing, code review, API calls, automated assertions, or a final screenshot for actual flow execution and sequential visual analysis. Those methods MAY assist navigation, discovery, diagnosis, and corroboration.
 - **V5 — Dual scope:** MUST investigate declared journeys AND independently challenge the UX surface for prohibited, orphaned, and incidental behavior.
 - **V6 — Honest evidence:** MUST record observed outcomes, reproduction, evidence references, and unresolved gaps. If real-flow visual analysis is unavailable, mark the investigation incomplete.
-- **V7 — Independence:** MUST have an investigator independent of the builder certify a correction. Do not self-certify remediation.
+- **V7 — Independence:** MUST use independent investigators for every investigation and reverification. Do not self-certify construction or remediation.
+- **V8 — Demonstrated detection:** MUST show that the investigator configuration detects seeded defects before relying on its finding of no defects.
 
 ## Assurance invariants
 
-- **S1:** MUST account for every declared journey/persona and mapped UX area in the scope. Intelligent exploration replaces exhaustive path permutations.
+- **S1:** MUST account for every declared journey/persona and mapped UX area in the scope. Intelligent exploration replaces exhaustive path permutations. Excluding a core journey caps the verdict at limited assurance.
 - **S2:** MUST bind evidence to the target build, intent, and relevant conditions. Invalidate affected claims when these change.
 - **S3:** MUST distinguish efficacy, conformance, impediment, severity, LOE, and uncertainty. A working journey may coexist with Critical negative nonconformity.
 - **S4:** MUST NOT equate no discovered defects, completed investigations, test coverage, or accepted risk with proven correctness.
