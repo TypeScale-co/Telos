@@ -29,7 +29,6 @@ Telos assures the correctness of the observable system. It makes no security ass
 | Efficacy | Degree to which an objective is achievable. |
 | Conformance | Whether observed behavior matches applicable intent. |
 | Finding | Evidence-backed nonconformity or identified definition/construction/verification gap. |
-| Independent | A separate fresh-context agent or a person who did not build the target and has not seen other investigators' findings before submitting. Of prior findings, a reverifier receives only the one under reverification and its reproduction, in addition to the normal assignment inputs. |
 
 ## Construction invariants
 
@@ -48,12 +47,11 @@ Telos assures the correctness of the observable system. It makes no security ass
 - **V4 — No static substitute:** MUST NOT substitute DOM/text parsing, code review, API calls, automated assertions, or a final screenshot for actual flow execution and sequential visual analysis. Those methods MAY assist navigation, discovery, and diagnosis. Corroborate only through the screens.
 - **V5 — Dual scope:** MUST investigate declared journeys AND independently challenge the UX surface for prohibited, orphaned, and incidental behavior.
 - **V6 — Honest evidence:** MUST record observed outcomes, reproduction, evidence references, and unresolved gaps. If real-flow visual analysis is unavailable, mark the investigation incomplete.
-- **V7 — Independence:** MUST use independent investigators for every investigation and reverification. Do not self-certify construction or remediation.
-- **V8 — Demonstrated detection:** MUST show that the investigator configuration detects seeded defects before relying on its finding of no defects.
+- **V7 — Independence:** MUST have an investigator independent of the builder certify a correction. Do not self-certify remediation.
 
 ## Assurance invariants
 
-- **S1:** MUST account for every declared journey/persona and mapped UX area in the scope. Intelligent exploration replaces exhaustive path permutations. Excluding a core journey caps the verdict at limited assurance.
+- **S1:** MUST account for every declared journey/persona and mapped UX area in the scope. Intelligent exploration replaces exhaustive path permutations.
 - **S2:** MUST bind evidence to the target build, intent, and relevant conditions. Invalidate affected claims when these change.
 - **S3:** MUST distinguish efficacy, conformance, impediment, severity, LOE, and uncertainty. A working journey may coexist with Critical negative nonconformity.
 - **S4:** MUST NOT equate no discovered defects, completed investigations, test coverage, or accepted risk with proven correctness.

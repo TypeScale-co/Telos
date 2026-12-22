@@ -54,7 +54,7 @@ DEFINE ────────→ BUILD ────────→ VERIFY ─�
    For Claude Code, link `.claude/skills` to `.agents/skills`, and link both documents into `.claude/`.
 2. Establish the project's Telos artifacts using the definition skill.
 3. Apply the build skill for every relevant implementation change.
-4. Calibrate investigators against seeded defects, then run independent journey and surface investigations.
+4. Run independent journey and surface investigations.
 5. Use the assurance skill to gate completion and prioritize remediation.
 
 The framework does not supply a browser runtime, orchestration engine, or deterministic verifier. Integrate it with agents capable of interacting with and visually observing the running application. Enforce its gates in the harness where available.

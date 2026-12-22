@@ -65,7 +65,7 @@ record positive/negative judgments, findings, and gaps
 4. Exercise representative baseline/happy path using the execution primitive.
 5. Extend outward into materially distinct alternatives and adverse scenarios. Choose based on behavior and risk, not permutations.
 6. Challenge authorization and prohibited outcomes using intended and excluded personas as assigned.
-   - For an excluded persona, the objective is to attempt access through the screens, including by entering a URL directly; this replaces step 4. Correct absence or denial is `negative: supported` with `positive: n/a` and `efficacy: n/a`.
+   - For an excluded persona, the objective is to attempt access through the screens, including by entering a URL directly; this replaces step 4. Correct absence or denial is `negative: supported` with `efficacy: n/a`.
 7. Verify actual resultant state, persistence, cross-persona effects, and other observable consequences when relevant.
 8. Emit investigation record and findings; account for every applicable scenario family.
 
@@ -115,7 +115,7 @@ Distinguish derived expectations from explicit product intent. Record disputed i
 ## Finalization
 
 - Efficacy: works / impaired / blocked / unknown (n/a for surface-only and excluded-persona investigations).
-- Positive and negative conformance: supported / violated / inconclusive within exercised scope (positive may be n/a when efficacy is n/a; see contracts).
+- Positive and negative conformance: supported / violated / inconclusive within exercised scope.
 - Record every finding with severity, impediment, LOE, evidence, and affected journey/area.
 - Preserve successful observations as well as counterexamples.
 - Distinguish observed defects, suspected defects, and missing evidence.
@@ -129,6 +129,6 @@ Distinguish derived expectations from explicit product intent. Record disputed i
 - [ ] Actual outcomes corroborated when consequential.
 - [ ] Scenario families accounted for; missing/blocked coverage disclosed.
 - [ ] Findings traceable to real flows, frames, and applicable expectations.
-- [ ] Investigator independent, as defined in the invariants.
+- [ ] Investigator independent of builder for remediation certification.
 
 Any unsatisfied mandatory criterion → incomplete. Submit partial evidence and gaps; do not declare conformance for uninvestigated behavior.

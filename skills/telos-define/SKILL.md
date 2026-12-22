@@ -43,7 +43,7 @@ The journey catalog is the declared purpose, not an exhaustive behavioral state 
    - Mark declared but unrealized journeys.
    - Flag observed capabilities lacking approved intent.
    - Flag ambiguity and unobservable consequential effects.
-9. **Obtain approval:** record new/changed personas and normative intent as `proposed` and submit it with unresolved decisions to the authorized product steward. Set `accepted` and `approved_by` only on actual approval. Do not infer approval from implementation.
+9. **Obtain approval:** submit new/changed normative intent and unresolved decisions to the authorized product steward. Do not infer approval from implementation.
 10. **Persist and version:** preserve IDs, record changed scope, and notify assurance of potentially invalidated evidence.
 
 ## Classification
@@ -65,7 +65,7 @@ Examples: **Create a case**; **Reassign a case**; **Resolve a case**. Opening a 
 | Undocumented legitimate capability | Propose journey/intent; obtain approval. |
 | Unintended exposed functionality | Record finding; remove or correct. |
 | Shared UI affordance | Link to shared responsibility or journeys. |
-| Declared but missing capability | Set `realization: unimplemented`; hand to build. |
+| Declared but missing capability | Mark unimplemented; hand to build. |
 | Ambiguous normative expectation | Record definition gap; do not certify. |
 | Consequential state not visible | Record construction gap. |
 
