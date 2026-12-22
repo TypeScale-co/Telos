@@ -60,3 +60,7 @@ DEFINE ────────→ BUILD ────────→ VERIFY ─�
 The framework does not supply a browser runtime, orchestration engine, or deterministic verifier. Integrate it with agents capable of interacting with and visually observing the running application. Enforce its gates in the harness where available.
 
 Telos provides bounded, evidence-backed assurance, not proof that every possible defect has been eliminated.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
