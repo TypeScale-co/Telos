@@ -115,7 +115,7 @@ Distinguish derived expectations from explicit product intent. Record disputed i
 ## Finalization
 
 - Efficacy: works / impaired / blocked / unknown (n/a for surface-only and excluded-persona investigations).
-- Positive and negative conformance: supported / violated / inconclusive within exercised scope (positive is n/a whenever efficacy is n/a).
+- Positive and negative conformance: supported / violated / inconclusive within exercised scope (positive may be n/a when efficacy is n/a; see contracts).
 - Record every finding with severity, impediment, LOE, evidence, and affected journey/area.
 - Preserve successful observations as well as counterexamples.
 - Distinguish observed defects, suspected defects, and missing evidence.

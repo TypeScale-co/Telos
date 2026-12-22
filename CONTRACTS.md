@@ -198,7 +198,7 @@ reviewed_by: null             # assessor; set on accepted or rejected
 - For transient behavior, retain the relevant intermediate frames or a time-indexed recording and inspect its relevant frames.
 - The investigator—not an artifact generator—MUST actually view every frame and inspect the whole visible state. Record expected and unexpected observations per frame, and material changes per transition. No blank analysis or bare pass label.
 - Separate scenario verdicts from the assessment of overall scope; one passing scenario proves only that observed case.
-- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued. Journey investigations by an excluded persona also set efficacy to n/a and do not count toward the journey's efficacy. Set positive to n/a whenever efficacy is n/a.
+- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued. Journey investigations by an excluded persona also set efficacy to n/a and do not count toward the journey's efficacy. When efficacy is n/a, set positive to n/a unless a positive expectation (`must`, `should`, or derived) was assessed.
 
 ### Finding
 
