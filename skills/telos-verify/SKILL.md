@@ -65,7 +65,7 @@ record positive/negative judgments, findings, and gaps
 4. Exercise representative baseline/happy path using the execution primitive.
 5. Extend outward into materially distinct alternatives and adverse scenarios. Choose based on behavior and risk, not permutations.
 6. Challenge authorization and prohibited outcomes using intended and excluded personas as assigned.
-   - For an excluded persona, the objective is to attempt access through the screens; this replaces step 4. Correct absence or denial is `negative: supported` with `positive: n/a` and `efficacy: n/a`.
+   - For an excluded persona, the objective is to attempt access through the screens, including by entering a URL directly; this replaces step 4. Correct absence or denial is `negative: supported` with `positive: n/a` and `efficacy: n/a`.
 7. Verify actual resultant state, persistence, cross-persona effects, and other observable consequences when relevant.
 8. Emit investigation record and findings; account for every applicable scenario family.
 

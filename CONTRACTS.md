@@ -279,7 +279,7 @@ Required sections:
 
 1. Target, definition revision, environment, scope, and policy.
 2. Journey coverage: totals and accepted/unverified assignments by class/persona.
-3. Efficacy distribution: works/impaired/blocked/unknown by class.
+3. Efficacy distribution: works/impaired/blocked/unknown by class. Name every blocked journey.
 4. Positive and negative conformance: supported/violated/inconclusive; distinguish full assigned scope from partial results.
 5. Independent surface coverage: investigated areas/personas, findings, gaps.
 6. Open findings grouped by severity, impediment, affected journey, and LOE.
