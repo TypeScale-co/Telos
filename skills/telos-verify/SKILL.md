@@ -65,6 +65,7 @@ record positive/negative judgments, findings, and gaps
 4. Exercise representative baseline/happy path using the execution primitive.
 5. Extend outward into materially distinct alternatives and adverse scenarios. Choose based on behavior and risk, not permutations.
 6. Challenge authorization and prohibited outcomes using intended and excluded personas as assigned.
+   - For an excluded persona, the objective is to attempt access through the screens; this replaces step 4. Correct absence or denial is `negative: supported` with `efficacy: n/a`.
 7. Verify actual resultant state, persistence, cross-persona effects, and other observable consequences when relevant.
 8. Emit investigation record and findings; account for every applicable scenario family.
 
@@ -89,7 +90,7 @@ For each family: exercised with scenario IDs; not applicable with rationale; or 
 
 **Goal:** discover harmful or unintended behavior not captured by intended objectives.
 
-1. Enter the assigned UX area as the actual assigned persona.
+1. Enter, or attempt to enter, the assigned UX area as the actual assigned persona.
 2. Inventory meaningful controls, alternate paths, shared and orphaned affordances.
 3. Investigate each meaningful area's exposure and purpose.
 4. Use the execution primitive to explore irregular sequences, repeated/sustained activation where relevant, interruptions, conflicting state changes, denied actions, cross-journey transitions, and unexpected states.
@@ -109,11 +110,11 @@ When explicit intent is silent, investigate reasonable expectations:
 - Invalid, repeated, interrupted, or irregular actions do not cause unacceptable effects.
 - The visible experience is usable, coherent, and free of unexpected obstacles.
 
-Distinguish derived expectations from explicit product intent. Record disputed interpretations as intent gaps rather than confirmed product violations.
+Distinguish derived expectations from explicit product intent. Record disputed interpretations as definition gaps rather than confirmed product violations.
 
 ## Finalization
 
-- Efficacy: works / impaired / blocked / unknown (n/a for surface-only).
+- Efficacy: works / impaired / blocked / unknown (n/a for surface-only and excluded-persona investigations).
 - Positive and negative conformance: supported / violated / inconclusive within exercised scope.
 - Record every finding with severity, impediment, LOE, evidence, and affected journey/area.
 - Preserve successful observations as well as counterexamples.

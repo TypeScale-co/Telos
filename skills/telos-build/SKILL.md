@@ -28,7 +28,7 @@ Missing or materially ambiguous intent → invoke define. Do not invent normativ
 | Create/update/delete | Actual resulting state and persistence when intended |
 | Ownership/permissions | Authorized capabilities and appropriate denial |
 | Async processing | Relevant pending, running, success, failure, cancellation |
-| Integrations/side effects | Trustworthy outcome, observable effect or receipt |
+| Integrations/side effects | Trustworthy outcome, observable effect, or receipt |
 | Invalid input/retry/recovery | Truthful feedback and actual recoverability |
 | Audit/operations | Necessary history/status for authorized responsible persona |
 
@@ -44,7 +44,7 @@ Do not create a screen for every implementation variable. Do create appropriate 
 6. Preserve applicable authorization and shared invariants across interaction variations.
 7. Enable representative account/data setup, safe test conditions, and reproducible access to consequential states.
 8. Exercise the real UX as the builder to confirm readiness. Capture and visually analyze actual flow states; confirm consequential effects through affected views/personas when applicable.
-9. Update the map and affected references. Report intent changes as proposed changes, not implicit fixes.
+9. Update the map and affected references. Set `realization: implemented` for journeys the build now realizes. Report intent changes as proposed changes, not implicit fixes.
 10. Hand off target build, affected scope, evidence, and known gaps to independent verification.
 
 ## Do not

@@ -29,14 +29,18 @@ role: Case manager
 objectives: [Manage case ownership]
 permissions: [view-assigned-cases, reassign-eligible-cases]
 restrictions: [other-organizations]
+status: accepted             # proposed | accepted | retired
+approved_by: product-steward # empty until accepted
 ```
+
+Permissions and restrictions are normative only when accepted. Record those discovered from the running application as `proposed`.
 
 ### Intent
 
 ```yaml
 id: INT-001
 level: must                  # must | should | must_not | may
-statement: Case changes must preserve authorized tenant boundaries.
+statement: Personas see and change only cases in their own organization.
 scope: global                # global | journey IDs | UX area IDs
 status: accepted             # proposed | accepted | retired
 approved_by: product-steward # empty until accepted
@@ -75,7 +79,7 @@ approved_by: product-steward # empty until accepted
 realization: implemented     # implemented | unimplemented
 ```
 
-Inline intent inherits the journey's status and approver unless it states its own.
+Inline intent inherits the journey's status and approver unless it states its own. A declared journey is one with `status: accepted`. List declared but unimplemented journeys in `excluded_scope`.
 
 Omit unrelated prerequisites; do not encode click sequences or permutations. Retain stable IDs across UX implementation changes.
 
@@ -107,6 +111,10 @@ journey_assignments:
     journey: CASE-002
     persona: case-manager
     investigator: qa-1
+  - id: J-002
+    journey: CASE-002
+    persona: guest           # excluded persona check
+    investigator: qa-3
 surface_assignments:
   - id: S-001
     ux_area: case-assignment
@@ -122,7 +130,7 @@ Account for excluded/unassigned scope. Actual persona identities/credentials rem
 
 ### Investigation
 
-Each scenario lists expectation IDs or names with their sources (explicit, derived from shared intent, or doctrine). Each frame records the actual visual judgment; each step records the transition and linked anomalies.
+Each scenario lists expectation IDs or names with their sources (`explicit`: accepted intent; `shared-derived`: the shared expectation baseline in telos-verify; `doctrine`: a Telos invariant). Each frame records the actual visual judgment; each step records the transition and linked anomalies.
 
 ```yaml
 id: J-001
@@ -175,13 +183,13 @@ family_coverage:
     reason: Explain why no material boundary applies.
   permissions:
     state: not_exercised
-    reason: Excluded persona assignment pending.
+    reason: Excluded personas are assigned separately, as in J-002.
 positive: violated            # supported | violated | inconclusive
 negative: violated
 efficacy: blocked             # works | impaired | blocked | unknown | n/a
 findings: [TEL-017, TEL-018]
-gaps: [Excluded persona not yet exercised.]
-state: incomplete             # incomplete | submitted | accepted | rejected
+gaps: [Permissions not exercised here; assigned to J-002.]
+state: submitted              # incomplete | submitted | accepted | rejected
 reviewed_by: null             # assessor; set on accepted or rejected
 ```
 
@@ -190,7 +198,7 @@ reviewed_by: null             # assessor; set on accepted or rejected
 - For transient behavior, retain the relevant intermediate frames or a time-indexed recording and inspect its relevant frames.
 - The investigator—not an artifact generator—MUST actually view every frame and inspect the whole visible state. Record expected and unexpected observations per frame, and material changes per transition. No blank analysis or bare pass label.
 - Separate scenario verdicts from the assessment of overall scope; one passing scenario proves only that observed case.
-- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued.
+- Surface investigations use an area instead of a journey, record challenged expectations and all affected journeys, and set efficacy to n/a when no legitimate objective is being pursued. Journey investigations by an excluded persona also set efficacy to n/a and do not count toward the journey's efficacy.
 
 ### Finding
 
@@ -258,7 +266,7 @@ Seed representative defects into a disposable build, including at least one that
 
 | Severity | Meaning |
 | --- | --- |
-| critical | Unacceptable harmful outcome, significant unauthorized access, destructive integrity or safety failure |
+| critical | Unacceptable harmful outcome, significant unauthorized access, or destructive integrity or safety failure |
 | high | Essential functionality or substantial constraint violated |
 | medium | Meaningful bounded or recoverable defect |
 | low | Minor nonconformity |

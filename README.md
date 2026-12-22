@@ -12,7 +12,7 @@ Telos answers one question: is the observable system correct?
 
 **Telos makes no security assurances and does not intend to.** It verifies permissions only as personas experience them on the screens. It does not test whether the system can be attacked or its UX bypassed. A favorable Telos verdict is not evidence that a system is secure.
 
-**Telos has no opinions about architecture or development workflow.** Use whatever structure and process suit the project. If you want a framework for those, consider [PocketSWE](https://github.com/TypeScale-co/PocketSWE). It is a referral only; Telos does not require it.
+**Telos has no opinions about architecture or development workflow beyond its own assurance cycle.** Use whatever structure and process suit the project. If you want a framework for those, consider [PocketSWE](https://github.com/TypeScale-co/PocketSWE). It is a referral only; Telos does not require it.
 
 ## Load
 

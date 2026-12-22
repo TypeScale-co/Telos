@@ -29,11 +29,11 @@ Telos assures the correctness of the observable system. It makes no security ass
 | Efficacy | Degree to which an objective is achievable. |
 | Conformance | Whether observed behavior matches applicable intent. |
 | Finding | Evidence-backed nonconformity or identified definition/construction/verification gap. |
-| Independent | A separate fresh-context agent or a person who did not build the target and has not seen other investigators' findings before submitting. A reverifier receives only the finding under reverification and its reproduction. |
+| Independent | A separate fresh-context agent or a person who did not build the target and has not seen other investigators' findings before submitting. Of prior findings, a reverifier receives only the one under reverification and its reproduction, in addition to the normal assignment inputs. |
 
 ## Construction invariants
 
-- **C1:** MUST expose every consequential state, transition, and outcome through an authorized persona's UX. If it matters but cannot be observed, record a construction deficiency. It cannot count as verified.
+- **C1:** MUST expose every consequential state, transition, and outcome through an authorized persona's UX. If it matters but cannot be observed, record a construction gap. It cannot count as verified.
 - **C2:** MUST make UX faithful to actual outcomes. A success message without the actual effect is not success.
 - **C3:** MUST associate meaningful exposed affordances with a legitimate journey or shared responsibility. Account for orphaned UX; do not ignore it or invent legitimacy for it.
 - **C4:** MUST preserve authorization, privacy, and applicable constraints. Observability is not unrestricted visibility.
@@ -45,7 +45,7 @@ Telos assures the correctness of the observable system. It makes no security ass
 - **V1 — Real experience:** MUST exercise the real running UX using representative personas, data, objectives, and interactions.
 - **V2 — Screenshot-first:** MUST capture and visually analyze the initial state, each meaningful interaction's resulting state, consequential intermediate transitions, and final and downstream outcomes. Use the entire visible state; reveal relevant off-screen content. A capture without visual inspection is not an observation.
 - **V3 — Open-ended observation:** MUST investigate both expected and unexpected behavior on every observed frame. Do not restrict analysis to a target element or predetermined assertion.
-- **V4 — No static substitute:** MUST NOT substitute DOM/text parsing, code review, API calls, automated assertions, or a final screenshot for actual flow execution and sequential visual analysis. Those methods MAY assist navigation, discovery, diagnosis, and corroboration.
+- **V4 — No static substitute:** MUST NOT substitute DOM/text parsing, code review, API calls, automated assertions, or a final screenshot for actual flow execution and sequential visual analysis. Those methods MAY assist navigation, discovery, and diagnosis. Corroborate only through the screens.
 - **V5 — Dual scope:** MUST investigate declared journeys AND independently challenge the UX surface for prohibited, orphaned, and incidental behavior.
 - **V6 — Honest evidence:** MUST record observed outcomes, reproduction, evidence references, and unresolved gaps. If real-flow visual analysis is unavailable, mark the investigation incomplete.
 - **V7 — Independence:** MUST use independent investigators for every investigation and reverification. Do not self-certify construction or remediation.

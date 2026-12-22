@@ -23,7 +23,9 @@ establish versioned scope and policy
 confirm pre-flight calibration for each investigator configuration
 
 REPEAT:
-    assign independent journey AND surface investigations
+    open a run for the current target
+    assign independent journey AND surface investigations for scope lacking current evidence
+    assign independent reverification + adjacent exploration for corrected findings
     collect actual evidence
     validate investigations; reject unsupported claims
     consolidate and classify findings
@@ -39,14 +41,11 @@ REPEAT:
         expose blocker; request resolution or record unresolved scope
         continue with unblocked scope and queued remediation
 
-    IF no remediation or unblocked scope remains:
-        issue insufficient/limited assurance; STOP
+    IF no gate-blocking work can proceed, or resources are exhausted:
+        issue the verdict its criteria support; STOP
 
     assign builders; record target change
     invalidate impacted evidence
-    assign independent reverification + adjacent exploration
-    IF remediation deferred or resources exhausted:
-        issue insufficient/limited assurance; STOP
 ```
 
 ## 1. Partition
@@ -76,7 +75,7 @@ Under `change`, list the remaining scope as carried or unverified. Use `default`
 | Implementation behind a journey | That journey, its `related_journeys`, and their UX areas |
 | Authentication, authorization, data schema, navigation shell, or unknown impact | All |
 
-Carry other evidence forward only with its original target and a stated reason.
+Carry other evidence forward only with its original target and a stated reason. Evidence is current when gathered on the run's target or validly carried to it.
 
 ## 2. Validate evidence
 
@@ -108,7 +107,7 @@ Artifact presence is machine-checkable; semantic sufficiency requires judgment. 
 | 3 | Materially impaired core/supporting journeys |
 | 4 | Remaining nonconformities |
 
-Adjust only with rationale for dependencies, exposure, recoverability, and product risk. Use LOE within comparable priorities; never let a cheap cosmetic fix displace a Critical risk. Route intent gaps to define; construction/implementation failures to build; evidence gaps to verify.
+Adjust only with rationale for dependencies, exposure, recoverability, and product risk. Use LOE within comparable priorities; never let a cheap cosmetic fix displace a Critical risk. Route definition gaps to define; construction/implementation failures to build; evidence gaps to verify.
 
 ## 5. Remediate and reverify
 
@@ -132,8 +131,8 @@ Use the assurance report contract. Report efficacy by journey class, positive/ne
 - [ ] Core intended outcomes supported by evidence; no blocked core or materially unknown core behavior.
 - [ ] No unresolved Critical or High findings within the claimed scope.
 - [ ] No material unexplored negative-conformance risk or unobservable consequential effect within the claimed scope.
-- [ ] No unacknowledged evidence or intent gaps; residual limitations explicit.
-- [ ] Remediation required by acceptance policy independently reverified.
+- [ ] No unacknowledged verification or definition gaps; residual limitations explicit.
+- [ ] Every correction the verdict relies on independently reverified.
 
 ## Gate — change
 
@@ -148,6 +147,14 @@ Passing yields limited assurance for the change. It is not a system-wide claim.
 
 ## Verdict
 
-Verdict: **high assurance within stated scope / limited assurance / insufficient assurance**. State rationale and remaining risks. An authorized risk acceptance may permit release under policy; it does not turn an unverified or violated claim into a conforming one. No verdict is a security assurance.
+| Verdict | Criterion |
+| --- | --- |
+| High assurance within stated scope | The default gate passes. |
+| Limited assurance | The change gate passes; or the default gate fails only because of disclosed exclusions, unverified scope, or gaps, with no unresolved Critical or High finding and no blocked core journey. |
+| Insufficient assurance | Anything else. |
+
+A finding is unresolved unless its status is `independently_verified`, `rejected`, or `duplicate`. A duplicate is governed by its surviving finding. Deferred and risk-accepted findings remain unresolved.
+
+State rationale and remaining risks. An authorized risk acceptance may permit release under policy; it does not turn an unverified or violated claim into a conforming one. No verdict is a security assurance.
 
 Enforce required artifacts and acceptance decisions outside the investigator where the runtime permits. If no external gate exists, report that limitation; do not claim the skill itself supplies deterministic enforcement.
