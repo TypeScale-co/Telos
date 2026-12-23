@@ -1,4 +1,4 @@
-![Telos software assurance framework](banner.png)
+![Telos software assurance framework](banner_2.png)
 
 # Telos
 
