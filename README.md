@@ -1,3 +1,5 @@
+![Telos software assurance framework](banner.png)
+
 # Telos
 
 Software assurance by design.
